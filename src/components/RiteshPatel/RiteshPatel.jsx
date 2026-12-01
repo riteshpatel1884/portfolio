@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { GitHubCalendar } from "react-github-calendar";
 
 /* ---------------------------------------------------------- */
 /* Icons                                                       */
 /* ---------------------------------------------------------- */
-const Icon = ({ children, size = 18, className = "" }) => (
+const Icon = ({ children, size = 18, className = "", style }) => (
   <svg
     width={size}
     height={size}
@@ -18,6 +18,7 @@ const Icon = ({ children, size = 18, className = "" }) => (
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
+    style={style}
   >
     {children}
   </svg>
@@ -72,21 +73,42 @@ const AwardIcon = (p) => (
 );
 
 /* ---------------------------------------------------------- */
-/* Data — synced with resume                                   */
+/* Data — synced with resume (Nov 2026)                        */
 /* ---------------------------------------------------------- */
+const navLinks = [
+  { id: "experience", label: "Experience" },
+  { id: "work", label: "Work" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
+];
+
 const skillGroups = [
-  { label: "Languages", items: ["Python", "Java", "JavaScript", "SQL"] },
   {
     label: "AI / ML",
-    items: ["LLMs", "RAG", "Prompt Engineering", "Vector Search", "Model Evaluation", "PyTorch", "Hugging Face"],
+    items: [
+      "Generative AI",
+      "LLMs",
+      "RAG",
+      "Embeddings",
+      "Vector Search",
+      "AI Agents",
+      "Model Evaluation",
+      "PyTorch",
+      "Hugging Face",
+    ],
+  },
+  {
+    label: "Languages",
+    items: ["Python", "Java", "JavaScript", "SQL", "OOP", "Data Structures & Algorithms"],
   },
   {
     label: "Frameworks",
-    items: ["LangChain", "LangGraph", "FastAPI", "Next.js"],
+    items: ["DeepEval", "LangChain", "LangGraph", "FastAPI", "REST APIs", "Next.js", "React"],
   },
   {
-    label: "Databases & Tools",
-    items: ["PostgreSQL", "MongoDB", "Docker", "Git", "GitHub", "OpenAI", "Gemini"],
+    label: "Cloud, Databases & DevOps",
+    items: ["AWS", "PostgreSQL", "Docker", "Git", "GitHub", "CI/CD"],
   },
 ];
 
@@ -96,57 +118,55 @@ const experience = [
     company: "Airkrit India",
     date: "May — Aug 2026",
     points: [
-      "Built data preprocessing pipelines (Python, Pandas, NumPy) on 10K+ records, applying cleaning, feature engineering and anomaly detection techniques.",
-      "Applied statistical analysis and pattern detection to identify sales and customer behavior trends, feeding into 15+ visualizations for stakeholder decision-making.",
-      "Automated report generation using LLM-based summarization, reducing manual reporting time by 30%.",
+      "Built scalable data preprocessing and analysis pipelines in Python, Pandas, and NumPy on 10K+ records, applying data cleaning, feature engineering, and anomaly detection to uncover sales and customer behavior trends.",
+      "Created 15+ data visualizations for stakeholder decision-making and automated LLM-based (GenAI) report generation, reducing manual reporting time by 30%.",
     ],
-    tech: ["Python", "Pandas", "NumPy", "LLM Summarization"],
+    tech: ["Python", "Pandas", "NumPy", "GenAI"],
   },
 ];
 
 const projects = [
   {
-    tag: "GenAI Platform",
-    date: "Sep 2026 — Present",
+    tag: "RAG Evaluation",
+    date: "Sep — Nov 2026",
     title: "RAGOps",
-    subtitle: "Production RAG Evaluation & Optimization Platform",
-    link: "ragops-ro.vercel.app",
-    href: "https://ragops-ro.vercel.app/",
+    subtitle: "RAG Evaluation & Optimization Platform",
+    link: "ragops-platform.vercel.app",
+    href: "https://ragops-platform.vercel.app",
     points: [
-      "Built a configurable RAG pipeline builder supporting 4 chunking strategies, 2 embedding models, and 3 retrieval modes, enabling comparison across 20+ pipeline configurations.",
-      "Designed and implemented a multi-index ingestion architecture that parallelizes document embeddings across registered models, reducing document processing time by 20% and allowing pipelines to switch strategies without re-processing",
-      " Implemented evaluation and trace-level observability across retrieval, reranking, and generation, improving retrieval accuracy by 20% while tracking Recall@K, MRR, nDCG, faithfulness, latency, token usage, and cost.",
+      "Engineered a controlled RAG evaluation framework benchmarking 3 pipeline versions across 105 questions and 10 metrics, with a fixed dataset, embedding model and LLM judge to compare retrieval and chunking changes.",
+      "Improved context relevancy by 2.5× (0.11 → 0.27) and reduced cost per query by 34%, validated using DeepEval across 43 judged questions, by implementing heading-aware section chunking and score-margin dynamic top-k retrieval (2–4 chunks), while maintaining 1.00 faithfulness and 0% hallucination rate on evaluated samples.",
+      "Reduced retrieved context by 54% compared with a 1,000-character baseline, while maintaining 0.988 any-hit rate, across 7 retrieval configurations and 85 answerable questions, by developing a judge-free evaluation harness to optimize chunk size and retrieval score margins without LLM calls.",
     ],
-    tech: ["FastAPI", "Next.js", "PostgreSQL", "Groq API", "Ragas"],
+    tech: ["DeepEval", "FastAPI", "Qdrant"],
   },
   {
     tag: "GenAI / RAG",
-    date: "Aug - Sep 2026",
+    date: "Aug — Sep 2026",
     title: "DataPilot",
-    subtitle: "Ambiguity-Aware RAG Text-to-SQL System ",
+    subtitle: "Ambiguity-Aware Text-to-SQL System",
     link: "datapilot-dp.vercel.app",
     href: "https://datapilot-dp.vercel.app",
     points: [
       "Built a RAG-based Text-to-SQL system using LLMs, embeddings, and vector search over PostgreSQL, achieving 87% SQL execution accuracy on 100+ test queries.",
-      "Designed an ambiguity detection layer classifying queries as clear/ambiguous/invalid with 91% classification accuracy, reducing incorrect SQL execution by 35%.",
-      "Built multi-turn clarification workflows for ambiguous queries (e.g., “best customer” by revenue/orders/frequency), with schema-aware retrieval across 20+ tables and 100+ columns, plus SELECT-only guardrails preventing destructive query execution.",
+      "Designed an ambiguity detection layer classifying queries as clear/ambiguous/invalid with 91% classification accuracy, reducing incorrect SQL execution.",
+      "Built multi turn clarification workflows for ambiguous queries (e.g., “best customer” by revenue/orders/frequency), with schema-aware retrieval across 5+ tables and 20+ columns, plus SELECT-only guardrails preventing destructive query execution.",
     ],
-    tech: ["Python", "FastAPI", "RAG", "LangChain"],
+    tech: ["FastAPI", "RAG", "LangChain", "PostgreSQL"],
   },
   {
     tag: "Agentic Platform",
-    date: "May - July 2026",
-    title: "LeaderLab",
-    subtitle: "AI Job Search Agent",
-    link: "leaderlab.in",
-    href: "https://leaderlab.in",
+    date: "May — Jul 2026",
+    title: "Agenza",
+    subtitle: "Autonomous Job Search Agent",
+    link: "agenza-jobs.vercel.app",
+    href: "https://agenza-job.vercel.app",
     points: [
-      "Built an agentic job-search workflow using LangGraph and LLMs to interpret natural-language requests, saving 2 hours per week by autonomously executing job discovery and filtering tasks.",
-      "Developed resume-aware retrieval and LLM-based job matching, extracting candidate skills to generate relevance scores and prioritize opportunities, increasing match relevance accuracy by 15%.",
-      "Added agent state and conversational memory to maintain user preferences and context, reducing redundant search inputs by 25% across multi-step job-search workflows.",
-      " Implemented LangChain tool calling to connect the agent with job-search and ranking tools, enabling dynamic selection and reducing task execution latency by 10%."
+      "Built a full-stack agentic job-search application with Next.js, LangGraph, and LLMs to interpret natural-language requests, autonomously run job discovery and filtering, and use LangChain tool calling for dynamic tool selection, saving 2 hours/week.",
+      "Developed resume-aware retrieval and LLM-based matching to extract candidate skills, generate relevance scores, and prioritize opportunities, increasing match relevance accuracy by 15%.",
+      "Implemented agent state and conversational memory to retain user preferences and context across multi-step workflows, reducing redundant search inputs by 25%.",
     ],
-    tech: ["Next.js", "JavaScript","LLM", "PostgreSQL"],
+    tech: ["Next.js", "LangGraph", "PostgreSQL"],
   },
 ];
 
@@ -174,17 +194,93 @@ const education = [
 const certifications = [
   {
     title: "Oracle Cloud Infrastructure 2025 Certified Generative AI Professional",
-    date: "30 Sep 2025",
+    date: "Sep 2025",
   },
 ];
 
-// Real numbers pulled from the DataPilot project — used as the hero's
-// calibration strip instead of a generic stat-card.
-const calibration = [
-  { value: 87, label: "SQL execution accuracy", side: "left", rise: 30 },
-  { value: 91, label: "Ambiguity classification accuracy", side: "right", rise: 54 },
-];
+/* ---------------------------------------------------------- */
+/* Navbar — shrinks on scroll down, expands on scroll up       */
+/* ---------------------------------------------------------- */
+const Navbar = ({ theme, onToggleTheme }) => {
+  const [compact, setCompact] = useState(false);
+  const [active, setActive] = useState("");
 
+  // Scroll direction: compact going down, expanded going up / at top
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const update = () => {
+      const y = Math.max(window.scrollY, 0);
+      const diff = y - lastY;
+      if (y < 24) {
+        setCompact(false);
+        lastY = y;
+      } else if (diff > 6) {
+        setCompact(true);
+        lastY = y;
+      } else if (diff < -6) {
+        setCompact(false);
+        lastY = y;
+      }
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Highlight the section currently in view
+  useEffect(() => {
+    const els = navLinks.map((l) => document.getElementById(l.id)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div className="rp-nav-wrap" data-compact={compact}>
+      <nav className="rp-nav" data-compact={compact} aria-label="Primary">
+        <a href="#top" className="rp-nav-brand" aria-label="Back to top">
+          <span className="rp-nav-mark rp-serif">RP</span>
+        </a>
+
+        <div className="rp-nav-links">
+          {navLinks.map((l) => (
+            <a
+              key={l.id}
+              href={`#${l.id}`}
+              className="rp-nav-link"
+              data-active={active === l.id}
+              aria-current={active === l.id ? "true" : undefined}
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+
+        <button onClick={onToggleTheme} className="rp-switch" aria-label="Toggle theme">
+          <span className="rp-switch-knob">
+            {theme === "light" ? <SunIcon size={12} /> : <MoonIcon size={12} />}
+          </span>
+        </button>
+      </nav>
+    </div>
+  );
+};
 
 /* ---------------------------------------------------------- */
 /* GitHub activity                                              */
@@ -223,9 +319,11 @@ export default function Portfolio() {
   const tagPalette = ["accent", "warm", "muted"];
 
   return (
-    <div className="rp-resume" data-theme={theme}>
+    <div className="rp-resume" data-theme={theme} id="top">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+        html { scroll-behavior: smooth; }
 
         .rp-resume {
           --paper: #EEF0E9;
@@ -287,6 +385,9 @@ export default function Portfolio() {
         }
         .rp-caption { font-size: 12.5px; color: var(--muted); margin: 3px 0 0; }
 
+        /* Anchored sections clear the fixed navbar */
+        .rp-resume section[id] { scroll-margin-top: 96px; }
+
         /* Theme toggle */
         .rp-switch {
           width: 58px; height: 30px;
@@ -311,20 +412,100 @@ export default function Portfolio() {
         }
         .rp-resume[data-theme='dark'] .rp-switch-knob { transform: translateX(28px); }
 
+        /* ---- Navbar ---- */
+        .rp-nav-wrap {
+          position: fixed;
+          top: 16px; left: 0; right: 0;
+          display: flex; justify-content: center;
+          z-index: 50;
+          pointer-events: none;
+          transition: top 0.4s cubic-bezier(.65,0,.35,1);
+        }
+        .rp-nav-wrap[data-compact='true'] { top: 8px; }
+        .rp-nav {
+          pointer-events: auto;
+          display: flex; align-items: center; gap: 8px;
+          width: min(820px, calc(100% - 24px));
+          padding: 9px 10px 9px 12px;
+          border-radius: 999px;
+          background: color-mix(in srgb, var(--panel) 80%, transparent);
+          -webkit-backdrop-filter: blur(14px) saturate(1.3);
+          backdrop-filter: blur(14px) saturate(1.3);
+          border: 1px solid var(--rule);
+          box-shadow: 0 8px 28px var(--shadow);
+          transition:
+            width 0.45s cubic-bezier(.65,0,.35,1),
+            padding 0.45s cubic-bezier(.65,0,.35,1),
+            box-shadow 0.45s ease,
+            background 0.35s ease;
+        }
+        .rp-nav[data-compact='true'] {
+          width: min(500px, calc(100% - 24px));
+          padding: 4px 5px 4px 6px;
+          box-shadow: 0 4px 16px var(--shadow);
+        }
+        .rp-resume .rp-nav-brand {
+          display: flex; align-items: center; gap: 9px;
+          text-decoration: none; flex-shrink: 0;
+          color: var(--ink);
+        }
+        .rp-nav-mark {
+          width: 32px; height: 32px; border-radius: 999px;
+          display: flex; align-items: center; justify-content: center;
+          background: var(--accent); color: var(--panel);
+          font-weight: 700; font-size: 13px; letter-spacing: 0.02em;
+          transition: width 0.45s cubic-bezier(.65,0,.35,1), height 0.45s cubic-bezier(.65,0,.35,1), font-size 0.45s ease;
+        }
+        .rp-nav[data-compact='true'] .rp-nav-mark { width: 26px; height: 26px; font-size: 11px; }
+        .rp-nav-name {
+          font-weight: 600; font-size: 15px; white-space: nowrap;
+          max-width: 140px; overflow: hidden; opacity: 1;
+          transition: max-width 0.45s cubic-bezier(.65,0,.35,1), opacity 0.25s ease;
+        }
+        .rp-nav[data-compact='true'] .rp-nav-name { max-width: 0; opacity: 0; }
+
+        .rp-nav-links {
+          flex: 1; min-width: 0;
+          display: flex; align-items: center; justify-content: center; gap: 2px;
+          overflow-x: auto; scrollbar-width: none;
+        }
+        .rp-nav-links::-webkit-scrollbar { display: none; }
+        .rp-resume .rp-nav-link {
+          font-size: 13px; font-weight: 500;
+          padding: 7px 12px; border-radius: 999px;
+          text-decoration: none; white-space: nowrap;
+          color: var(--muted);
+          transition: color 0.2s ease, background 0.2s ease, padding 0.45s cubic-bezier(.65,0,.35,1), font-size 0.45s ease;
+        }
+        .rp-nav[data-compact='true'] .rp-nav-link { font-size: 12px; padding: 5px 9px; }
+        .rp-resume .rp-nav-link:hover { color: var(--ink); }
+        .rp-resume .rp-nav-link[data-active='true'] { color: var(--accent); background: var(--accent-soft); }
+
+        .rp-nav .rp-switch { width: 52px; height: 28px; }
+        .rp-nav .rp-switch-knob { width: 22px; height: 22px; }
+        .rp-resume[data-theme='dark'] .rp-nav .rp-switch-knob { transform: translateX(24px); }
+        .rp-nav[data-compact='true'] .rp-switch { width: 46px; height: 24px; }
+        .rp-nav[data-compact='true'] .rp-switch-knob { width: 18px; height: 18px; }
+        .rp-resume[data-theme='dark'] .rp-nav[data-compact='true'] .rp-switch-knob { transform: translateX(22px); }
+
+        @media (max-width: 640px) {
+          .rp-nav-links { display: none; }
+          .rp-nav { justify-content: space-between; }
+          .rp-nav[data-compact='true'] { width: min(150px, calc(100% - 24px)); }
+        }
+
         .rp-page { max-width: 1360px; width: 100%; }
 
-        /* Hero as a grid so mobile can reorder the toggle without duplicating markup */
+        /* Hero grid */
         .rp-hero-grid {
           display: grid;
           row-gap: 18px;
           grid-template-columns: 1fr;
           grid-template-areas:
             "name"
-            "toggle"
             "role"
             "tagline"
             "contact"
-            "cal"
             "social";
         }
         @media (min-width: 768px) {
@@ -333,11 +514,10 @@ export default function Portfolio() {
             row-gap: 4px;
             grid-template-columns: 1fr auto;
             grid-template-areas:
-              "name    toggle"
+              "name    social"
               "role    social"
               "tagline social"
-              "contact social"
-              "cal     social";
+              "contact social";
             align-items: start;
           }
         }
@@ -350,7 +530,7 @@ export default function Portfolio() {
         }
         @media (min-width: 960px) {
           .rp-layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 72px; align-items: start; }
-          .rp-aside { position: sticky; top: 28px; }
+          .rp-aside { position: sticky; top: 92px; }
         }
 
         /* ---- Hero ---- */
@@ -384,38 +564,6 @@ export default function Portfolio() {
         }
         .rp-contact-row a, .rp-contact-row span { display: flex; align-items: center; gap: 7px; }
         .rp-contact-row a:hover { color: var(--ink); }
-
-        /* Calibration strip */
-        .rp-cal { margin-top: 34px; max-width: 460px; }
-        .rp-cal-track { position: relative; height: 78px; }
-        .rp-cal-baseline {
-          position: absolute; left: 0; right: 0; bottom: 8px;
-          height: 1px; background: var(--rule);
-        }
-        .rp-cal-tick {
-          position: absolute; bottom: 5px; width: 1px; height: 6px;
-          background: var(--rule); transform: translateX(-0.5px);
-        }
-        .rp-cal-marker { position: absolute; bottom: 8px; }
-        .rp-cal-stem {
-          position: absolute; bottom: 0; left: 0;
-          width: 1px; height: var(--rise);
-          background: var(--accent); opacity: 0.55;
-        }
-        .rp-cal-dot {
-          position: absolute; bottom: -3px; left: -3px;
-          width: 7px; height: 7px; border-radius: 999px;
-          background: var(--accent);
-        }
-        .rp-cal-readout {
-          position: absolute;
-          bottom: calc(var(--rise) + 6px);
-          font-size: 11.5px; color: var(--muted);
-          white-space: nowrap;
-        }
-        .rp-cal-readout b { color: var(--ink); font-size: 13px; margin-right: 4px; }
-        .rp-cal-marker--left .rp-cal-readout { right: 6px; text-align: right; }
-        .rp-cal-marker--right .rp-cal-readout { left: 6px; text-align: left; }
 
         /* Activity */
         .rp-activity { padding: 28px 26px; margin: 0; }
@@ -496,11 +644,17 @@ export default function Portfolio() {
         .rp-edu-year { font-size: 11px; color: var(--muted); display: block; margin-bottom: 3px; }
 
         @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior: auto; }
           .rp-resume * { animation: none !important; transition: none !important; }
         }
       `}</style>
 
-      <div className="rp-page mx-auto px-6 md:px-14 lg:px-20 py-12 md:py-16">
+      <Navbar
+        theme={theme}
+        onToggleTheme={() => setTheme(theme === "light" ? "dark" : "light")}
+      />
+
+      <div className="rp-page mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-32 pb-12 md:pb-16">
         {/* Hero */}
         <motion.header
           initial={{ opacity: 0, y: 10 }}
@@ -510,19 +664,7 @@ export default function Portfolio() {
         >
           <h1 className="rp-serif rp-hero-name" style={{ gridArea: "name" }}>Ritesh Patel</h1>
 
-          <div style={{ gridArea: "toggle" }} className="flex md:justify-end">
-            <button
-              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-              className="rp-switch"
-              aria-label="Toggle theme"
-            >
-              <span className="rp-switch-knob">
-                {theme === "light" ? <SunIcon size={12} /> : <MoonIcon size={12} />}
-              </span>
-            </button>
-          </div>
-
-          <p className="rp-hero-role" style={{ gridArea: "role" }}>AI Engineer </p>
+          <p className="rp-hero-role" style={{ gridArea: "role" }}>AI Engineer</p>
 
           <p className="rp-hero-tagline" style={{ gridArea: "tagline" }}>
             I build intelligent systems with LLMs, RAG, and agents and engineer them for real world use.
@@ -533,8 +675,6 @@ export default function Portfolio() {
             <a href="mailto:riteshpatel1884@gmail.com"><MailIcon size={13} /> riteshpatel1884@gmail.com</a>
             <span><PhoneIcon size={13} /> +91 8858295418</span>
           </div>
-
-      
 
           <div style={{ gridArea: "social" }} className="flex gap-4 md:justify-end md:items-start">
             <a href="https://github.com/riteshpatel1884" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -554,7 +694,7 @@ export default function Portfolio() {
         <div className="rp-layout">
           {/* Main column: the chronological record */}
           <main>
-            <section className="mb-14">
+            <section className="mb-14" id="experience">
               <div className="rp-section-head">
                 <span className="rp-tick" style={{ background: "var(--warm)" }} />
                 <div><h2>Experience</h2></div>
@@ -582,7 +722,7 @@ export default function Portfolio() {
               </div>
             </section>
 
-            <section>
+            <section id="work">
               <div className="rp-section-head">
                 <span className="rp-tick" />
                 <div><h2>Selected work</h2></div>
@@ -626,7 +766,7 @@ export default function Portfolio() {
 
           {/* Sidebar: glanceable facts, alongside the timeline on wide screens */}
           <aside className="rp-aside">
-            <section className="mb-12">
+            <section className="mb-12" id="skills">
               <div className="rp-section-head">
                 <span className="rp-tick" style={{ background: "var(--warm)" }} />
                 <div><h2>Skills</h2></div>
@@ -641,7 +781,7 @@ export default function Portfolio() {
               ))}
             </section>
 
-            <section className="mb-12">
+            <section className="mb-12" id="education">
               <div className="rp-section-head">
                 <span className="rp-tick" />
                 <div><h2>Education</h2></div>
@@ -681,7 +821,11 @@ export default function Portfolio() {
         </div>
 
         {/* Contact */}
-        <section style={{ borderTop: "1px solid var(--rule)", paddingTop: 34 }} className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+        <section
+          id="contact"
+          style={{ borderTop: "1px solid var(--rule)", paddingTop: 34 }}
+          className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6"
+        >
           <h2 className="rp-serif" style={{ fontSize: 27, fontWeight: 600 }}>Let's work together.</h2>
           <a
             href="https://mail.google.com/mail/u/0/?fs=1&tf=cm&to=riteshpatel1884@gmail.com"
