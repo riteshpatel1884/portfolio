@@ -159,7 +159,7 @@ const projects = [
     date: "May — Jul 2026",
     title: "Agenza",
     subtitle: "Autonomous Job Search Agent",
-    link: "agenza-jobs.vercel.app",
+    link: "agenza-job.vercel.app",
     href: "https://agenza-job.vercel.app",
     points: [
       "Built a full-stack agentic job-search application with Next.js, LangGraph, and LLMs to interpret natural-language requests, autonomously run job discovery and filtering, and use LangChain tool calling for dynamic tool selection, saving 2 hours/week.",
