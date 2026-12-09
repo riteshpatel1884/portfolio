@@ -151,18 +151,18 @@ const projects = [
     tech: ["FastAPI", "RAG", "LangChain", "PostgreSQL"],
   },
   {
-    tag: "Agentic Platform",
+    tag: "Agentic AI",
     date: "May — Jul 2026",
     title: "Agenza",
-    subtitle: "Autonomous Job Search Agent",
-    link: "agenza-job.vercel.app",
-    href: "https://agenza-job.vercel.app",
+    subtitle: "Agentic AI Research Assistant",
+    link: "agenza-research.vercel.app",
+    href: "https://agenza-research.vercel.app", // TODO: paste the full Agenza repo URL
     points: [
-      "Built a full-stack agentic job-search application with Next.js, LangGraph, and LLMs to interpret natural-language requests, autonomously run job discovery and filtering, and use LangChain tool calling for dynamic tool selection, saving 2 hours/week.",
-      "Developed resume-aware retrieval and LLM-based matching to extract candidate skills, generate relevance scores, and prioritize opportunities, increasing match relevance accuracy by 15%.",
-      "Implemented agent state and conversational memory to retain user preferences and context across multi-step workflows, reducing redundant search inputs by 25%.",
+      "Built a 4-node agentic AI pipeline (planner, researcher, writer, critic) in LangGraph with LLM tool calling. One run produced a report citing 21 sources from 5 sub-questions.",
+      "Improved reliability and security with fallback across 3 LLM providers (Groq, Gemini, Mistral) using API-key rotation, an SSRF-safe web reader, and citation checks that drop invented URLs.",
+      "Wrote 49 offline pytest tests with a mocked LLM and tools, covering agent loops, API-key fallback, rate limits, streaming endpoints, and CORS.",
     ],
-    tech: ["Next.js", "LangGraph", "PostgreSQL"],
+    tech: ["Python", "LangGraph", "FastAPI"],
   },
 ];
 
@@ -292,9 +292,10 @@ const results = {
     { l: "Ambiguity classification", t: "91%" },
   ],
   Agenza: [
-    { l: "Match relevance", t: "+15%" },
-    { l: "Redundant search inputs", t: "-25%" },
-    { l: "Time saved", t: "2 hours a week" },
+    { l: "Pipeline nodes", t: "4" },
+    { l: "Sources in one report", t: "21" },
+    { l: "LLM providers", t: "3" },
+    { l: "Offline tests", t: "49" },
   ],
 };
 
