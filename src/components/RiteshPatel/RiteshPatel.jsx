@@ -1,7 +1,5 @@
-"use client";
-
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { GitHubCalendar } from "react-github-calendar";
 
 /* ---------------------------------------------------------- */
@@ -72,14 +70,12 @@ const AwardIcon = (p) => (
   </Icon>
 );
 
-/* ---------------------------------------------------------- */
-/* Data — synced with resume (Nov 2026)                        */
-/* ---------------------------------------------------------- */
 const navLinks = [
-  { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
+  { id: "feed", label: "Feed" },
+  { id: "background", label: "Background" },
   { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
+  { id: "activity", label: "Activity" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -197,656 +193,498 @@ const certifications = [
     date: "Sep 2025",
   },
 ];
+const HeartIcon = (p) => (
+  <Icon {...p}>
+    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+  </Icon>
+);
+const RepostIcon = (p) => (
+  <Icon {...p}>
+    <path d="m17 2 4 4-4 4" />
+    <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+    <path d="m7 22-4-4 4-4" />
+    <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+  </Icon>
+);
+const ChartIcon = (p) => (
+  <Icon {...p}>
+    <path d="M3 3v18h18" />
+    <path d="M7 15v3M12 9v9M17 12v6" />
+  </Icon>
+);
+const CommentIcon = (p) => (
+  <Icon {...p}>
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+  </Icon>
+);
+const ArrowUpRightIcon = (p) => (
+  <Icon {...p}>
+    <path d="M7 17 17 7M8 7h9v9" />
+  </Icon>
+);
+const PinFilledIcon = (p) => (
+  <Icon {...p}>
+    <path d="M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z" />
+  </Icon>
+);
+const XLogo = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+const VerifiedBadge = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="#1D9BF0" role="img" aria-label="Verified account">
+    <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.8c.67 1.31 1.91 2.2 3.34 2.2s2.67-.89 3.34-2.2c1.39.46 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z" />
+  </svg>
+);
+
+const X_PROFILE = "https://x.com/riteshpatel1884";
+
+// Every field except `text` and `date` is optional.
+//  - image:  put the file in /public/feed/ and use "/feed/name.png"
+//  - link:   { label, url, href }  -> renders a clickable link card
+//  - stats:  any of replies / reposts / likes / views (strings)
+//  - postUrl: the post's own URL on X (falls back to your profile)
+//  - pinned: shows a "Pinned" badge
+//  - onX:    set to false for anything that is NOT an X post (a blog update,
+//            a launch note, a certificate...). It hides the X handle and X icon.
+const feedPosts = [
+  {
+    id: "banned-to-news18",
+    date: "Dec 9, 2026",
+    text: "Officially banned from campus placements before getting my first job. 🥳",
+    image: "/feed/placement-ban.png",
+    link: {
+      label: "'Officially Banned Before My First Job': Student Says He Was Blocked From Campus Placements",
+      url: "news18.com",
+      href: "https://www.news18.com/viral/", // TODO: paste the full News18 article URL
+    },
+    stats: {},
+    postUrl: X_PROFILE,
+  },
+  {
+    id: "buncho-goldmine",
+    date: "Oct 30, 2026",
+    pinned: true,
+    text: "Students targeting AI/ML Engineer roles in 2026, this is a goldmine.",
+    link: {
+      label: "Buncho — predictions & challenges",
+      url: "buncho.live",
+      href: "https://buncho.live",
+    },
+    stats: { replies: "13", reposts: "152", likes: "1.8K", views: "179K" },
+    postUrl: X_PROFILE,
+  },
+];
 
 /* ---------------------------------------------------------- */
-/* Navbar — shrinks on scroll down, expands on scroll up       */
+/* Result figures shown beside each project (from the bullets) */
 /* ---------------------------------------------------------- */
-const Navbar = ({ theme, onToggleTheme }) => {
+const results = {
+  RAGOps: [
+    { l: "Context relevancy", t: "0.11 to 0.27" },
+    { l: "Cost per query", t: "34% lower" },
+    { l: "Retrieved context", t: "54% less" },
+  ],
+  DataPilot: [
+    { l: "SQL execution accuracy", t: "87%" },
+    { l: "Ambiguity classification", t: "91%" },
+  ],
+  Agenza: [
+    { l: "Match relevance", t: "+15%" },
+    { l: "Redundant search inputs", t: "-25%" },
+    { l: "Time saved", t: "2 hours a week" },
+  ],
+};
+
+const Metric = ({ m }) => (
+  <div className="rp-metric">
+    <span>{m.l}</span>
+    <b>{m.t}</b>
+  </div>
+);
+
+const Project = ({ p }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <article className="rp-project">
+      <div className="rp-project-head">
+        <p className="rp-meta">{p.tag}, {p.date}</p>
+        <h3>{p.title}</h3>
+        <p className="rp-sub">{p.subtitle}</p>
+        <a className="rp-link" href={p.href} target="_blank" rel="noopener noreferrer">
+          {p.link} <ArrowUpRightIcon size={14} />
+        </a>
+        <ul className="rp-stack">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
+      </div>
+      <div className="rp-project-body">
+        <div className="rp-metrics">{results[p.title].map((m) => <Metric key={m.l} m={m} />)}</div>
+        <button className="rp-more" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? "Hide the details" : "How it was built"}
+          <span className="rp-chev" data-open={open} />
+        </button>
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.ul
+              className="rp-points"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              {p.points.map((pt, i) => <li key={i}>{pt}</li>)}
+            </motion.ul>
+          )}
+        </AnimatePresence>
+      </div>
+    </article>
+  );
+};
+
+const FeedCard = ({ post }) => {
+  const [imgOk, setImgOk] = useState(true);
+  const s = post.stats || {};
+  return (
+    <article className="rp-post">
+      <div className="rp-post-head">
+        <img src="/logo.png" alt="" className="rp-post-av" />
+        <div>
+          <b>Ritesh Patel{post.onX !== false && <VerifiedBadge size={18} />}</b>
+          <span>{post.onX === false ? post.date : "@riteshpatel1884, " + post.date}{post.pinned ? ", pinned" : ""}</span>
+        </div>
+        {post.onX !== false && (
+          <a href={post.postUrl || X_PROFILE} target="_blank" rel="noopener noreferrer" aria-label="View post on X" className="rp-icon-btn">
+            <XLogo size={14} />
+          </a>
+        )}
+      </div>
+      <p className="rp-post-text">{post.text}</p>
+      {post.image && imgOk && (
+        <img src={post.image} alt="" loading="lazy" className="rp-post-img" onError={() => setImgOk(false)} />
+      )}
+      {post.link && (
+        <a href={post.link.href} target="_blank" rel="noopener noreferrer" className="rp-post-link">
+          <span><b>{post.link.label}</b><small>{post.link.url}</small></span>
+          <ArrowUpRightIcon size={16} />
+        </a>
+      )}
+      {(s.replies || s.reposts || s.likes || s.views) && (
+        <div className="rp-post-stats">
+          {s.replies && <span><CommentIcon size={13} /> {s.replies}</span>}
+          {s.reposts && <span><RepostIcon size={13} /> {s.reposts}</span>}
+          {s.likes && <span><HeartIcon size={13} /> {s.likes}</span>}
+          {s.views && <span><ChartIcon size={13} /> {s.views}</span>}
+        </div>
+      )}
+    </article>
+  );
+};
+
+const Navbar = ({ theme, onToggle }) => {
   const [compact, setCompact] = useState(false);
   const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
 
-  // Scroll direction: compact going down, expanded going up / at top
   useEffect(() => {
-    let lastY = window.scrollY;
-    let ticking = false;
-
-    const update = () => {
+    let last = window.scrollY;
+    const f = () => {
       const y = Math.max(window.scrollY, 0);
-      const diff = y - lastY;
-      if (y < 24) {
-        setCompact(false);
-        lastY = y;
-      } else if (diff > 6) {
-        setCompact(true);
-        lastY = y;
-      } else if (diff < -6) {
-        setCompact(false);
-        lastY = y;
-      }
-      ticking = false;
+      if (y < 24) setCompact(false);
+      else if (y - last > 6) setCompact(true);
+      else if (last - y > 6) setCompact(false);
+      if (y < 24 || Math.abs(y - last) > 6) last = y;
     };
-
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
   }, []);
 
-  // Highlight the section currently in view
   useEffect(() => {
-    const els = navLinks.map((l) => document.getElementById(l.id)).filter(Boolean);
     const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
+      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-35% 0px -55% 0px" }
     );
-    els.forEach((el) => io.observe(el));
+    navLinks.forEach((l) => { const el = document.getElementById(l.id); if (el) io.observe(el); });
     return () => io.disconnect();
   }, []);
 
   return (
-    <div className="rp-nav-wrap" data-compact={compact}>
-      <nav className="rp-nav" data-compact={compact} aria-label="Primary">
-        <a href="#top" className="rp-nav-brand" aria-label="Back to top">
-          <span className="rp-nav-mark rp-serif">RP</span>
+    <div className="rp-nav-wrap">
+      <nav className="rp-nav" data-compact={compact && !open} aria-label="Primary">
+        <a href="#top" className="rp-brand" aria-label="Ritesh Patel, back to top">
+          <img src="/logo.png" alt="" />
+          <span>Ritesh Patel</span>
         </a>
-
         <div className="rp-nav-links">
           {navLinks.map((l) => (
-            <a
-              key={l.id}
-              href={`#${l.id}`}
-              className="rp-nav-link"
-              data-active={active === l.id}
-              aria-current={active === l.id ? "true" : undefined}
-            >
+            <a key={l.id} href={"#" + l.id} data-active={active === l.id} aria-current={active === l.id ? "true" : undefined}>
               {l.label}
             </a>
           ))}
         </div>
-
-        <button onClick={onToggleTheme} className="rp-switch" aria-label="Toggle theme">
-          <span className="rp-switch-knob">
-            {theme === "light" ? <SunIcon size={12} /> : <MoonIcon size={12} />}
-          </span>
+        <button className="rp-icon-btn" onClick={onToggle} aria-label="Toggle light and dark theme">
+          {theme === "light" ? <MoonIcon size={16} /> : <SunIcon size={16} />}
+        </button>
+        <button className="rp-icon-btn rp-burger" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
+          <span data-open={open} />
         </button>
       </nav>
+      {open && (
+        <div className="rp-sheet">
+          {navLinks.map((l) => (
+            <a key={l.id} href={"#" + l.id} onClick={() => setOpen(false)}>{l.label}</a>
+          ))}
+        </div>
+      )}
     </div>
   );
 };
 
-/* ---------------------------------------------------------- */
-/* GitHub activity                                              */
-/* ---------------------------------------------------------- */
-const GithubActivity = ({ theme }) => (
-  <section className="rp-panel rp-activity">
-    <div className="rp-section-head">
-      <span className="rp-tick" />
-      <div>
-        <h2>Recent activity</h2>
-        <p className="rp-caption">Live from github.com/riteshpatel1884</p>
-      </div>
-    </div>
-    <div className="rp-calendar-wrap">
-      <GitHubCalendar
-        username="riteshpatel1884"
-        colorScheme={theme}
-        theme={{
-          light: ["#E7E4D8", "#BFDCC7", "#8AC3A2", "#4E9C79", "#2F6E5C"],
-          dark: ["#20241D", "#2B4A3B", "#3D7B60", "#63A98A", "#93D8B4"],
-        }}
-        fontSize={12}
-        blockSize={11}
-        blockMargin={3}
-        style={{ color: "var(--muted)" }}
-      />
-    </div>
-  </section>
-);
+const css = `
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap');
+html{scroll-behavior:smooth}
+.rp-root{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#000000;--muted:#595959;--line:rgba(0,0,0,.14);--link:#000000;--glow:rgba(0,0,0,.18);
+font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:16px;line-height:1.6;transition:background .3s,color .3s}
+.rp-root[data-theme=dark]{--bg:#000000;--surface:#0D0D0D;--ink:#FFFFFF;--muted:#A3A3A3;--line:rgba(255,255,255,.16);--link:#FFFFFF;--glow:rgba(255,255,255,.12)}
+.rp-root *{box-sizing:border-box}.rp-root a{color:inherit;text-decoration:none}
+.rp-root :focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:6px}
+.rp-root h1,.rp-root h2,.rp-root h3{font-family:'Bricolage Grotesque',sans-serif;margin:0;letter-spacing:-.03em;line-height:1}
+.rp-root p,.rp-root ul,.rp-root dl,.rp-root dd{margin:0;padding:0}.rp-root ul{list-style:none}
+.rp-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.rp-section{padding:88px 0 0;scroll-margin-top:70px}
+.rp-section>h2,.rp-wrap>h2{font-size:clamp(34px,5vw,56px);font-weight:700;margin-bottom:40px}
+/* nav */
+.rp-nav-wrap{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.rp-nav{pointer-events:auto;display:flex;align-items:center;gap:6px;width:min(860px,calc(100% - 24px));padding:8px 10px 8px 12px;border-radius:18px;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.08);transition:width .45s cubic-bezier(.65,0,.35,1),padding .45s}
+.rp-nav[data-compact=true]{width:min(560px,calc(100% - 24px));padding:5px 8px 5px 8px}
+.rp-brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.01em;flex-shrink:0}
+.rp-brand img{width:34px;height:34px;object-fit:cover;border-radius:50%;transition:width .4s,height .4s}
+.rp-brand span{max-width:140px;overflow:hidden;white-space:nowrap;transition:max-width .4s,opacity .25s}
+.rp-nav[data-compact=true] .rp-brand img{width:28px;height:28px}
+.rp-nav[data-compact=true] .rp-brand span{max-width:0;opacity:0}
+.rp-nav-links{flex:1;display:flex;justify-content:center;gap:2px}
+.rp-nav-links a{font-size:14px;font-weight:500;padding:6px 12px;border-radius:10px;color:var(--muted);transition:color .2s,background .2s}
+.rp-nav-links a:hover{color:var(--ink)}
+.rp-nav-links a[data-active=true]{color:var(--link);background:color-mix(in srgb,var(--link) 12%,transparent)}
+.rp-icon-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:0;background:transparent;color:var(--ink);cursor:pointer;flex-shrink:0;transition:background .2s}
+.rp-icon-btn:hover{background:color-mix(in srgb,var(--link) 12%,transparent)}
+.rp-burger{display:none}.rp-burger span{width:16px;height:2px;background:currentColor;position:relative;border-radius:2px;transition:background .2s}
+.rp-burger span::before,.rp-burger span::after{content:"";position:absolute;left:0;width:16px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s}
+.rp-burger span::before{top:-5px}.rp-burger span::after{top:5px}
+.rp-burger span[data-open=true]{background:transparent}.rp-burger span[data-open=true]::before{transform:translateY(5px) rotate(45deg)}.rp-burger span[data-open=true]::after{transform:translateY(-5px) rotate(-45deg)}
+.rp-sheet{pointer-events:auto;width:min(860px,calc(100% - 24px));display:flex;flex-direction:column;padding:8px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.14)}
+.rp-sheet a{padding:12px 14px;border-radius:10px;font-weight:500}.rp-sheet a:hover{background:color-mix(in srgb,var(--link) 10%,transparent)}
+@media(max-width:760px){.rp-nav-links{display:none}.rp-burger{display:inline-flex}.rp-nav{justify-content:space-between}.rp-nav>.rp-icon-btn:nth-of-type(1){margin-left:auto}}
+/* hero */
+.rp-hero{display:grid;grid-template-columns:1fr;gap:48px;align-items:center;min-height:min(80vh,760px);padding-top:120px}
+.rp-hero h1{font-size:clamp(68px,12vw,164px);font-weight:800;line-height:.86;letter-spacing:-.05em}
+.rp-lead{font-size:clamp(18px,2.1vw,23px);line-height:1.5;max-width:30em;margin-top:28px;color:var(--muted)}
+.rp-lead b{color:var(--ink);font-weight:600}
+.rp-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.rp-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.rp-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.rp-root .rp-btn-primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rp-social{display:flex;gap:6px;margin-top:22px}.rp-social a{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:var(--muted);transition:color .2s,background .2s}.rp-social a:hover{color:var(--ink);background:color-mix(in srgb,var(--link) 12%,transparent)}
+.rp-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.rp-facts dt{font-size:14px;color:var(--muted)}.rp-facts dd{font-weight:600;font-size:17px;margin-top:2px}.rp-facts dd small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+@media(max-width:860px){.rp-hero{min-height:0;padding-top:112px}.rp-facts{grid-template-columns:1fr;gap:16px}}
+/* projects */
+.rp-project{display:flex;flex-direction:column;gap:24px;padding:36px 0;border-top:1px solid var(--line)}
+.rp-meta{font-size:14px;color:var(--muted)}
+.rp-project h3{font-size:clamp(34px,4vw,52px);font-weight:700;margin:10px 0 8px}
+.rp-sub{font-size:18px;font-weight:500;line-height:1.35}
+.rp-link{display:inline-flex;align-items:center;gap:5px;margin-top:14px;color:var(--link)!important;font-weight:600;font-size:15px;border-bottom:1px solid transparent}.rp-link:hover{border-color:currentColor}
+.rp-stack{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:20px;font-size:14px;color:var(--muted)}
+.rp-stack li+li::before{content:"/";margin-right:16px;opacity:.5}
+.rp-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 28px}
+.rp-metric{display:flex;flex-direction:column;gap:6px}
+.rp-metric span{color:var(--muted);font-size:14px}
+.rp-metric b{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.rp-more{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:0;border:0;background:none;font:600 15px 'Instrument Sans',sans-serif;color:var(--link);cursor:pointer}
+.rp-chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s}.rp-chev[data-open=true]{transform:rotate(-135deg) translateY(-2px)}
+.rp-points{overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.rp-points li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.65;color:var(--muted)}
+.rp-points li:first-child{margin-top:20px}
+.rp-points li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--ink)}
+/* work + feed split */
+.rp-split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.rp-split-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px;min-height:56px}
+.rp-split-head h2{font-size:clamp(34px,4.5vw,52px);font-weight:700}
+.rp-side{border-left:1px solid var(--line);padding-left:48px;scroll-margin-top:90px}
+@media(max-width:980px){.rp-split{grid-template-columns:1fr;gap:64px}.rp-side{border-left:0;padding-left:0}}
+/* background */
+.rp-two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.rp-two h3{font-size:24px;font-weight:700;margin-bottom:24px}
+.rp-entry+.rp-entry{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.rp-entry h4{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;margin:0;font-weight:600}
+.rp-entry p{color:var(--muted);font-size:15px}.rp-entry .rp-when{font-size:14px;margin-top:2px}
+.rp-entry ul{margin-top:14px;display:flex;flex-direction:column;gap:10px}.rp-entry li{font-size:15px;line-height:1.65}
+.rp-edu{display:flex;justify-content:space-between;gap:16px}.rp-edu b{font-weight:600;white-space:nowrap}
+.rp-cert{display:flex;gap:12px;align-items:flex-start;margin-top:32px;padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:15px}
+.rp-cert svg{color:var(--link);flex-shrink:0;margin-top:3px}.rp-cert small{display:block;color:var(--muted);font-size:14px}
+@media(max-width:860px){.rp-two{grid-template-columns:1fr;gap:48px}}
+/* skills */
+.rp-skill{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.rp-skill h3{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.rp-skill ul{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:clamp(18px,2.2vw,24px);font-weight:500;letter-spacing:-.01em}
+.rp-skill li{transition:color .2s}.rp-skill li:hover{color:var(--link)}
+@media(max-width:700px){.rp-skill{grid-template-columns:1fr;gap:10px}}
+/* activity */
+.rp-activity{padding:28px;border-radius:20px;background:var(--surface);border:1px solid var(--line);overflow-x:auto}
+.rp-activity text{fill:var(--muted)!important;font-family:'Instrument Sans',sans-serif!important}
+.rp-activity>div{display:flex;justify-content:center;min-width:fit-content}
+/* feed */
+.rp-feed{display:flex;flex-direction:column;gap:20px}
+.rp-post{padding:20px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.rp-post-head{display:flex;align-items:center;gap:12px}.rp-post-head>div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.rp-post-head b{font-weight:600;display:inline-flex;align-items:center;gap:4px}.rp-post-head b svg{flex-shrink:0}.rp-post-head span{font-size:13px;color:var(--muted)}
+.rp-post-av{width:40px;height:40px;object-fit:cover;border-radius:50%}
+.rp-post-text{margin-top:14px;font-size:17px;line-height:1.5}
+.rp-post-img{display:block;width:100%;height:auto;margin-top:14px;border-radius:12px;border:1px solid var(--line)}
+.rp-post-link{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);transition:border-color .2s}.rp-post-link:hover{border-color:var(--link)}
+.rp-post-link b{display:block;font-size:14.5px;font-weight:600;line-height:1.35}.rp-post-link small{color:var(--link);font-size:13px}
+.rp-post-stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:13px;color:var(--muted)}.rp-post-stats span{display:inline-flex;align-items:center;gap:6px}
+/* contact */
+.rp-contact{margin-top:104px;padding:72px 0 28px;border-top:1px solid var(--line);scroll-margin-top:40px}
+.rp-contact h2{font-size:clamp(40px,7.5vw,104px);font-weight:800;letter-spacing:-.045em;line-height:.92;max-width:11em}
+.rp-contact-row{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:36px;color:var(--muted);font-size:15px}.rp-contact-row span,.rp-contact-row a{display:inline-flex;align-items:center;gap:8px}.rp-contact-row a:hover{color:var(--ink)}
+.rp-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:72px;font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rp-root *{transition:none!important}}
+`;
 
-/* ---------------------------------------------------------- */
-/* Main                                                         */
-/* ---------------------------------------------------------- */
+const EMAIL = "riteshpatel1884@gmail.com";
+
 export default function Portfolio() {
-  const [theme, setTheme] = useState("light");
-  const tagPalette = ["accent", "warm", "muted"];
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem("rp-theme") || "light"; } catch { return "light"; }
+  });
+  const [copied, setCopied] = useState(false);
+
+  const toggle = () => {
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    try { localStorage.setItem("rp-theme", next); } catch { /* storage unavailable */ }
+  };
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(EMAIL); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ }
+  };
 
   return (
-    <div className="rp-resume" data-theme={theme} id="top">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+    <div className="rp-root" data-theme={theme} id="top">
+      <style>{css}</style>
+      <Navbar theme={theme} onToggle={toggle} />
 
-        html { scroll-behavior: smooth; }
-
-        .rp-resume {
-          --paper: #EEF0E9;
-          --panel: #F8F9F4;
-          --ink: #191C17;
-          --muted: #666C60;
-          --rule: rgba(25,28,23,0.13);
-          --accent: #2F6E5C;
-          --accent-soft: rgba(47,110,92,0.12);
-          --warm: #B9752E;
-          --warm-soft: rgba(185,117,46,0.14);
-          --shadow: rgba(25,28,23,0.06);
-          font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-          background: var(--paper);
-          color: var(--ink);
-          min-height: 100vh;
-          transition: background 0.35s ease, color 0.35s ease;
-        }
-        .rp-resume[data-theme='dark'] {
-          --paper: #14160F;
-          --panel: #1B1E16;
-          --ink: #ECE9DE;
-          --muted: #9BA192;
-          --rule: rgba(236,233,222,0.13);
-          --accent: #74C09E;
-          --accent-soft: rgba(116,192,158,0.14);
-          --warm: #E0A15E;
-          --warm-soft: rgba(224,161,94,0.15);
-          --shadow: rgba(0,0,0,0.35);
-        }
-        .rp-serif { font-family: 'Fraunces', Georgia, serif; }
-        .rp-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
-
-        .rp-resume * { box-sizing: border-box; }
-        .rp-resume a { color: inherit; }
-        .rp-resume :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-        .rp-panel {
-          background: var(--panel);
-          border: 1px solid var(--rule);
-          border-radius: 10px;
-        }
-
-        .rp-tick {
-          width: 9px; height: 9px;
-          background: var(--accent);
-          border-radius: 2px;
-          display: inline-block;
-          flex-shrink: 0;
-          margin-top: 6px;
-        }
-        .rp-section-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 26px; }
-        .rp-section-head h2 {
-          font-family: 'Fraunces', Georgia, serif;
-          font-weight: 600;
-          font-size: 21px;
-          margin: 0;
-          letter-spacing: -0.01em;
-        }
-        .rp-caption { font-size: 12.5px; color: var(--muted); margin: 3px 0 0; }
-
-        /* Anchored sections clear the fixed navbar */
-        .rp-resume section[id] { scroll-margin-top: 96px; }
-
-        /* Theme toggle */
-        .rp-switch {
-          width: 58px; height: 30px;
-          border: 1px solid var(--rule);
-          border-radius: 999px;
-          background: var(--panel);
-          position: relative;
-          cursor: pointer;
-          padding: 0;
-          flex-shrink: 0;
-          transition: background 0.3s ease;
-        }
-        .rp-switch-knob {
-          position: absolute;
-          top: 2px; left: 2px;
-          width: 24px; height: 24px;
-          border-radius: 999px;
-          background: var(--accent);
-          color: var(--panel);
-          display: flex; align-items: center; justify-content: center;
-          transition: transform 0.32s cubic-bezier(.65,0,.35,1);
-        }
-        .rp-resume[data-theme='dark'] .rp-switch-knob { transform: translateX(28px); }
-
-        /* ---- Navbar ---- */
-        .rp-nav-wrap {
-          position: fixed;
-          top: 16px; left: 0; right: 0;
-          display: flex; justify-content: center;
-          z-index: 50;
-          pointer-events: none;
-          transition: top 0.4s cubic-bezier(.65,0,.35,1);
-        }
-        .rp-nav-wrap[data-compact='true'] { top: 8px; }
-        .rp-nav {
-          pointer-events: auto;
-          display: flex; align-items: center; gap: 8px;
-          width: min(820px, calc(100% - 24px));
-          padding: 9px 10px 9px 12px;
-          border-radius: 999px;
-          background: color-mix(in srgb, var(--panel) 80%, transparent);
-          -webkit-backdrop-filter: blur(14px) saturate(1.3);
-          backdrop-filter: blur(14px) saturate(1.3);
-          border: 1px solid var(--rule);
-          box-shadow: 0 8px 28px var(--shadow);
-          transition:
-            width 0.45s cubic-bezier(.65,0,.35,1),
-            padding 0.45s cubic-bezier(.65,0,.35,1),
-            box-shadow 0.45s ease,
-            background 0.35s ease;
-        }
-        .rp-nav[data-compact='true'] {
-          width: min(500px, calc(100% - 24px));
-          padding: 4px 5px 4px 6px;
-          box-shadow: 0 4px 16px var(--shadow);
-        }
-        .rp-resume .rp-nav-brand {
-          display: flex; align-items: center; gap: 9px;
-          text-decoration: none; flex-shrink: 0;
-          color: var(--ink);
-        }
-        .rp-nav-mark {
-          width: 32px; height: 32px; border-radius: 999px;
-          display: flex; align-items: center; justify-content: center;
-          background: var(--accent); color: var(--panel);
-          font-weight: 700; font-size: 13px; letter-spacing: 0.02em;
-          transition: width 0.45s cubic-bezier(.65,0,.35,1), height 0.45s cubic-bezier(.65,0,.35,1), font-size 0.45s ease;
-        }
-        .rp-nav[data-compact='true'] .rp-nav-mark { width: 26px; height: 26px; font-size: 11px; }
-        .rp-nav-name {
-          font-weight: 600; font-size: 15px; white-space: nowrap;
-          max-width: 140px; overflow: hidden; opacity: 1;
-          transition: max-width 0.45s cubic-bezier(.65,0,.35,1), opacity 0.25s ease;
-        }
-        .rp-nav[data-compact='true'] .rp-nav-name { max-width: 0; opacity: 0; }
-
-        .rp-nav-links {
-          flex: 1; min-width: 0;
-          display: flex; align-items: center; justify-content: center; gap: 2px;
-          overflow-x: auto; scrollbar-width: none;
-        }
-        .rp-nav-links::-webkit-scrollbar { display: none; }
-        .rp-resume .rp-nav-link {
-          font-size: 13px; font-weight: 500;
-          padding: 7px 12px; border-radius: 999px;
-          text-decoration: none; white-space: nowrap;
-          color: var(--muted);
-          transition: color 0.2s ease, background 0.2s ease, padding 0.45s cubic-bezier(.65,0,.35,1), font-size 0.45s ease;
-        }
-        .rp-nav[data-compact='true'] .rp-nav-link { font-size: 12px; padding: 5px 9px; }
-        .rp-resume .rp-nav-link:hover { color: var(--ink); }
-        .rp-resume .rp-nav-link[data-active='true'] { color: var(--accent); background: var(--accent-soft); }
-
-        .rp-nav .rp-switch { width: 52px; height: 28px; }
-        .rp-nav .rp-switch-knob { width: 22px; height: 22px; }
-        .rp-resume[data-theme='dark'] .rp-nav .rp-switch-knob { transform: translateX(24px); }
-        .rp-nav[data-compact='true'] .rp-switch { width: 46px; height: 24px; }
-        .rp-nav[data-compact='true'] .rp-switch-knob { width: 18px; height: 18px; }
-        .rp-resume[data-theme='dark'] .rp-nav[data-compact='true'] .rp-switch-knob { transform: translateX(22px); }
-
-        @media (max-width: 640px) {
-          .rp-nav-links { display: none; }
-          .rp-nav { justify-content: space-between; }
-          .rp-nav[data-compact='true'] { width: min(150px, calc(100% - 24px)); }
-        }
-
-        .rp-page { max-width: 1360px; width: 100%; }
-
-        /* Hero grid */
-        .rp-hero-grid {
-          display: grid;
-          row-gap: 18px;
-          grid-template-columns: 1fr;
-          grid-template-areas:
-            "name"
-            "role"
-            "tagline"
-            "contact"
-            "social";
-        }
-        @media (min-width: 768px) {
-          .rp-hero-grid {
-            column-gap: 40px;
-            row-gap: 4px;
-            grid-template-columns: 1fr auto;
-            grid-template-areas:
-              "name    social"
-              "role    social"
-              "tagline social"
-              "contact social";
-            align-items: start;
-          }
-        }
-
-        /* Main/sidebar split — fills wide viewports without stretching prose */
-        .rp-layout {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 56px;
-        }
-        @media (min-width: 960px) {
-          .rp-layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 72px; align-items: start; }
-          .rp-aside { position: sticky; top: 92px; }
-        }
-
-        /* ---- Hero ---- */
-        .rp-hero-name {
-          font-size: clamp(36px, 6vw, 54px);
-          font-weight: 700;
-          letter-spacing: -0.02em;
-          line-height: 1.02;
-          margin: 0;
-        }
-        .rp-hero-role {
-          font-family: 'Fraunces', Georgia, serif;
-          font-style: italic;
-          font-weight: 500;
-          font-size: 17px;
-          color: var(--accent);
-          margin: 10px 0 0;
-        }
-        .rp-hero-tagline {
-          font-size: 14.5px;
-          color: var(--muted);
-          max-width: 46ch;
-          line-height: 1.55;
-          margin: 12px 0 0;
-        }
-        .rp-contact-row {
-          display: flex; flex-wrap: wrap; gap: 16px 22px;
-          margin-top: 22px;
-          font-size: 13px;
-          color: var(--muted);
-        }
-        .rp-contact-row a, .rp-contact-row span { display: flex; align-items: center; gap: 7px; }
-        .rp-contact-row a:hover { color: var(--ink); }
-
-        /* Activity */
-        .rp-activity { padding: 28px 26px; margin: 0; }
-        .rp-calendar-wrap { display: flex; justify-content: center; overflow-x: auto; padding: 2px 2px 4px; }
-        .rp-calendar-wrap text { fill: var(--muted) !important; font-family: 'IBM Plex Mono', monospace !important; }
-
-        /* Timeline (experience + projects) */
-        .rp-timeline { position: relative; }
-        .rp-timeline-rail {
-          position: absolute; left: 6px; top: 6px; bottom: 6px;
-          width: 1px; background: var(--rule);
-        }
-        .rp-timeline-item {
-          position: relative;
-          padding-left: 34px;
-          padding-bottom: 34px;
-        }
-        .rp-timeline-item:last-child { padding-bottom: 0; }
-        .rp-node-dot {
-          position: absolute; left: 0; top: 5px;
-          width: 13px; height: 13px; border-radius: 999px;
-          background: var(--panel);
-          border: 2px solid var(--dot-color, var(--accent));
-        }
-        .rp-node-date {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 11px; color: var(--muted);
-          display: block; margin-bottom: 6px;
-        }
-        .rp-item-body { max-width: 640px; }
-        .rp-item-title {
-          font-family: 'Fraunces', Georgia, serif;
-          font-weight: 600; font-size: 19px;
-          margin: 0;
-        }
-        .rp-item-sub { font-size: 13px; color: var(--muted); margin: 3px 0 12px; }
-        .rp-item-points { display: flex; flex-direction: column; gap: 7px; margin: 0 0 14px; padding: 0; list-style: none; }
-        .rp-item-points li { display: flex; gap: 10px; font-size: 13.5px; line-height: 1.6; }
-        .rp-item-points li::before {
-          content: ""; width: 5px; height: 5px; border-radius: 999px;
-          background: var(--muted); opacity: 0.6;
-          margin-top: 8px; flex-shrink: 0;
-        }
-        .rp-tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
-        .rp-tag {
-          font-size: 12px; padding: 4px 10px; border-radius: 999px;
-          background: var(--tag-bg); color: var(--tag-color);
-          font-weight: 500;
-        }
-        .rp-project-link {
-          font-size: 12.5px; color: var(--accent);
-          text-decoration: underline; text-underline-offset: 3px;
-          margin-left: 10px;
-        }
-
-        /* Skills */
-        .rp-skill-group { margin-bottom: 20px; }
-        .rp-skill-group:last-child { margin-bottom: 0; }
-        .rp-skill-label {
-          font-size: 12px; font-weight: 600; color: var(--muted);
-          margin-bottom: 9px; display: block;
-        }
-        .rp-skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
-        .rp-skill-tag {
-          font-size: 12.5px; padding: 5px 12px; border-radius: 7px;
-          background: var(--panel); border: 1px solid var(--rule);
-        }
-
-        /* Education */
-        .rp-edu-row {
-          display: flex; justify-content: space-between; gap: 16px;
-          padding: 15px 0; border-bottom: 1px solid var(--rule);
-        }
-        .rp-edu-row:last-child { border-bottom: none; }
-        .rp-edu-degree { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 15.5px; margin: 0; }
-        .rp-edu-school { font-size: 12.5px; color: var(--muted); margin: 3px 0 0; }
-        .rp-edu-score { font-family: 'IBM Plex Mono', monospace; font-size: 13px; text-align: right; }
-        .rp-edu-year { font-size: 11px; color: var(--muted); display: block; margin-bottom: 3px; }
-
-        @media (prefers-reduced-motion: reduce) {
-          html { scroll-behavior: auto; }
-          .rp-resume * { animation: none !important; transition: none !important; }
-        }
-      `}</style>
-
-      <Navbar
-        theme={theme}
-        onToggleTheme={() => setTheme(theme === "light" ? "dark" : "light")}
-      />
-
-      <div className="rp-page mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-32 pb-12 md:pb-16">
-        {/* Hero */}
-        <motion.header
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="rp-hero-grid mb-16"
-        >
-          <h1 className="rp-serif rp-hero-name" style={{ gridArea: "name" }}>Ritesh Patel</h1>
-
-          <p className="rp-hero-role" style={{ gridArea: "role" }}>AI Engineer</p>
-
-          <p className="rp-hero-tagline" style={{ gridArea: "tagline" }}>
-            I build intelligent systems with LLMs, RAG, and agents and engineer them for real world use.
-          </p>
-
-          <div className="rp-contact-row" style={{ gridArea: "contact" }}>
-            <span><PinIcon size={13} /> Ghaziabad, India</span>
-            <a href="mailto:riteshpatel1884@gmail.com"><MailIcon size={13} /> riteshpatel1884@gmail.com</a>
-            <span><PhoneIcon size={13} /> +91 8858295418</span>
-          </div>
-
-          <div style={{ gridArea: "social" }} className="flex gap-4 md:justify-end md:items-start">
-            <a href="https://github.com/riteshpatel1884" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <GithubIcon size={18} className="hover:opacity-60" />
-            </a>
-            <a href="https://linkedin.com/in/riteshpatel1884" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <LinkedinIcon size={18} className="hover:opacity-60" />
-            </a>
+      <div className="rp-wrap">
+        <motion.header className="rp-hero" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: "easeOut" }}>
+          <div>
+            <h1>Ritesh<br />Patel</h1>
+            <p className="rp-lead">
+              AI engineer building <b>retrieval systems and agents</b>, and the evaluation that shows whether they hold up outside a demo.
+            </p>
+            <div className="rp-cta">
+              <a className="rp-btn rp-btn-primary" href="#work">See my work</a>
+              <a className="rp-btn" href={"mailto:" + EMAIL}><MailIcon size={16} /> Email me</a>
+            </div>
+            <div className="rp-social">
+              <a href="https://github.com/riteshpatel1884" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GithubIcon size={20} /></a>
+              <a href="https://linkedin.com/in/riteshpatel1884" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedinIcon size={20} /></a>
+              <a href={X_PROFILE} target="_blank" rel="noopener noreferrer" aria-label="X"><XLogo size={18} /></a>
+            </div>
           </div>
         </motion.header>
 
-        {/* GitHub activity — full width beneath the hero */}
-        <section className="mb-14">
-          <GithubActivity theme={theme} />
+        <dl className="rp-facts">
+          <div><dt>Most recent role</dt><dd>Data Analyst Intern<small>Airkrit India</small></dd></div>
+          <div><dt>Studying</dt><dd>B.Tech, Computer Science<small>KIET, graduating 2027</small></dd></div>
+          <div><dt>Based in</dt><dd>Ghaziabad, India<small>Open to AI engineering roles</small></dd></div>
+        </dl>
+
+        <section className="rp-section" id="work">
+          <div className="rp-split">
+            <div>
+              <div className="rp-split-head"><h2>Selected work</h2></div>
+              {projects.map((p) => <Project key={p.title} p={p} />)}
+            </div>
+            <aside className="rp-side" id="feed">
+              <div className="rp-split-head">
+                <h2>Feed</h2>
+                <a className="rp-btn" href={X_PROFILE} target="_blank" rel="noopener noreferrer"><XLogo size={13} /> Follow, 4.8K followers</a>
+              </div>
+              <div className="rp-feed">{feedPosts.map((p) => <FeedCard key={p.id} post={p} />)}</div>
+            </aside>
+          </div>
         </section>
 
-        <div className="rp-layout">
-          {/* Main column: the chronological record */}
-          <main>
-            <section className="mb-14" id="experience">
-              <div className="rp-section-head">
-                <span className="rp-tick" style={{ background: "var(--warm)" }} />
-                <div><h2>Experience</h2></div>
-              </div>
-              <div className="rp-timeline">
-                <div className="rp-timeline-rail" />
-                {experience.map((e) => (
-                  <div key={e.company} className="rp-timeline-item">
-                    <span className="rp-node-dot" style={{ "--dot-color": "var(--warm)" }} />
-                    <span className="rp-node-date">{e.date}</span>
-                    <div className="rp-item-body">
-                      <h3 className="rp-serif rp-item-title">{e.role}</h3>
-                      <p className="rp-item-sub">{e.company}</p>
-                      <ul className="rp-item-points">
-                        {e.points.map((pt, idx) => <li key={idx}>{pt}</li>)}
-                      </ul>
-                      <div className="rp-tag-row">
-                        {e.tech.map((t) => (
-                          <span key={t} className="rp-tag" style={{ "--tag-bg": "var(--warm-soft)", "--tag-color": "var(--warm)" }}>{t}</span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section id="work">
-              <div className="rp-section-head">
-                <span className="rp-tick" />
-                <div><h2>Selected work</h2></div>
-              </div>
-              <div className="rp-timeline">
-                <div className="rp-timeline-rail" />
-                {projects.map((p, i) => {
-                  const palette = tagPalette[i % tagPalette.length];
-                  const tagBg = palette === "warm" ? "var(--warm-soft)" : "var(--accent-soft)";
-                  const tagColor = palette === "warm" ? "var(--warm)" : "var(--accent)";
-                  const dotColor = palette === "warm" ? "var(--warm)" : "var(--accent)";
-                  return (
-                    <div key={p.title} className="rp-timeline-item">
-                      <span className="rp-node-dot" style={{ "--dot-color": dotColor }} />
-                      <span className="rp-node-date">{p.date} · {p.tag}</span>
-                      <div className="rp-item-body">
-                        <div className="flex items-baseline flex-wrap">
-                          <h3 className="rp-serif rp-item-title">{p.title}</h3>
-                          {p.link && (
-                            <a href={p.href} target="_blank" rel="noopener noreferrer" className="rp-project-link">
-                              {p.link}
-                            </a>
-                          )}
-                        </div>
-                        <p className="rp-item-sub">{p.subtitle}</p>
-                        <ul className="rp-item-points">
-                          {p.points.map((pt, idx) => <li key={idx}>{pt}</li>)}
-                        </ul>
-                        <div className="rp-tag-row">
-                          {p.tech.map((t) => (
-                            <span key={t} className="rp-tag" style={{ "--tag-bg": tagBg, "--tag-color": tagColor }}>{t}</span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          </main>
-
-          {/* Sidebar: glanceable facts, alongside the timeline on wide screens */}
-          <aside className="rp-aside">
-            <section className="mb-12" id="skills">
-              <div className="rp-section-head">
-                <span className="rp-tick" style={{ background: "var(--warm)" }} />
-                <div><h2>Skills</h2></div>
-              </div>
-              {skillGroups.map((g) => (
-                <div key={g.label} className="rp-skill-group">
-                  <span className="rp-skill-label">{g.label}</span>
-                  <div className="rp-skill-tags">
-                    {g.items.map((s) => <span key={s} className="rp-skill-tag">{s}</span>)}
-                  </div>
+        <section className="rp-section" id="background">
+          <h2>Background</h2>
+          <div className="rp-two">
+            <div>
+              <h3>Experience</h3>
+              {experience.map((e) => (
+                <div className="rp-entry" key={e.company}>
+                  <h4>{e.role}, {e.company}</h4>
+                  <p className="rp-when">{e.date}</p>
+                  <ul>{e.points.map((pt, i) => <li key={i}>{pt}</li>)}</ul>
                 </div>
               ))}
-            </section>
-
-            <section className="mb-12" id="education">
-              <div className="rp-section-head">
-                <span className="rp-tick" />
-                <div><h2>Education</h2></div>
-              </div>
+            </div>
+            <div>
+              <h3>Education</h3>
               {education.map((e) => (
-                <div key={e.degree} className="rp-edu-row">
-                  <div>
-                    <h4 className="rp-edu-degree">{e.degree}</h4>
-                    <p className="rp-edu-school">{e.school}</p>
-                  </div>
-                  <div>
-                    <span className="rp-edu-year">{e.year}</span>
-                    <span className="rp-edu-score">{e.score}</span>
-                  </div>
+                <div className="rp-entry" key={e.degree}>
+                  <div className="rp-edu"><h4>{e.degree}</h4><b>{e.score}</b></div>
+                  <p>{e.school}</p>
+                  <p className="rp-when">{e.year}</p>
                 </div>
               ))}
-            </section>
-
-            <section>
-              <div className="rp-section-head">
-                <span className="rp-tick" style={{ background: "var(--warm)" }} />
-                <div><h2>Certifications</h2></div>
-              </div>
-              <div className="flex flex-col gap-3">
-                {certifications.map((c) => (
-                  <div key={c.title} className="flex items-start gap-3" style={{ fontSize: 13.5 }}>
-                    <AwardIcon size={16} className="shrink-0" style={{ color: "var(--warm)", marginTop: 2 }} />
-                    <div className="flex flex-col md:gap-1">
-                      <span>{c.title}</span>
-                      <span className="rp-mono" style={{ fontSize: 11, color: "var(--muted)" }}>{c.date}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-          </aside>
-        </div>
-
-        {/* Contact */}
-        <section
-          id="contact"
-          style={{ borderTop: "1px solid var(--rule)", paddingTop: 34 }}
-          className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6"
-        >
-          <h2 className="rp-serif" style={{ fontSize: 27, fontWeight: 600 }}>Let's work together.</h2>
-          <a
-            href="https://mail.google.com/mail/u/0/?fs=1&tf=cm&to=riteshpatel1884@gmail.com"
-            className="flex items-center gap-2"
-            style={{
-              fontSize: 13,
-              padding: "10px 20px",
-              borderRadius: 999,
-              color: "var(--panel)",
-              background: "var(--accent)",
-              fontWeight: 500,
-            }}
-          >
-            <MailIcon size={14} /> Mail me
-          </a>
+              {certifications.map((c) => (
+                <div className="rp-cert" key={c.title}>
+                  <AwardIcon size={18} />
+                  <div>{c.title}<small>{c.date}</small></div>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
-        <footer className="flex flex-col md:flex-row justify-between gap-2 mt-14" style={{ fontSize: 11.5, color: "var(--muted)" }}>
-          <span>© 2026 Ritesh Patel</span>
-          <span>Ghaziabad, India</span>
-        </footer>
+        <section className="rp-section" id="skills">
+          <h2>Skills</h2>
+          {skillGroups.map((g) => (
+            <div className="rp-skill" key={g.label}>
+              <h3>{g.label}</h3>
+              <ul>{g.items.map((s) => <li key={s}>{s}</li>)}</ul>
+            </div>
+          ))}
+        </section>
+
+        <section className="rp-section" id="activity">
+          <h2>GitHub activity</h2>
+          <div className="rp-activity">
+            <GitHubCalendar
+              username="riteshpatel1884"
+              colorScheme={theme}
+              theme={{
+                light: ["#EBEBEB", "#BDBDBD", "#8A8A8A", "#4D4D4D", "#000000"],
+                dark: ["#1A1A1A", "#4D4D4D", "#808080", "#B8B8B8", "#FFFFFF"],
+              }}
+              fontSize={13}
+              blockSize={12}
+              blockMargin={3}
+            />
+          </div>
+        </section>
+
+        <section className="rp-contact" id="contact">
+          <h2>Have a role or a project in mind? Write to me.</h2>
+          <div className="rp-cta" style={{ marginTop: 36 }}>
+            <a className="rp-btn rp-btn-primary" href={"https://mail.google.com/mail/u/0/?fs=1&tf=cm&to=" + EMAIL} target="_blank" rel="noopener noreferrer"><MailIcon size={16} /> {EMAIL}</a>
+            <button className="rp-btn" onClick={copy} aria-live="polite">{copied ? "Copied" : "Copy address"}</button>
+          </div>
+          <div className="rp-contact-row">
+            <span><PinIcon size={15} /> Ghaziabad, India</span>
+            <a href="tel:+918858295418"><PhoneIcon size={15} /> +91 8858295418</a>
+          </div>
+          <footer className="rp-foot"><span>© 2026 Ritesh Patel</span><span>Built with React and Framer Motion</span></footer>
+        </section>
       </div>
     </div>
   );
