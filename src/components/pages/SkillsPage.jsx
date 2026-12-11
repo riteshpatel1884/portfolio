@@ -1,15 +1,7 @@
 import React, { useState } from "react";
-import { skillGroups, projects, experience } from "../data";
+import { skillGroups } from "../data";
+import { usedIn } from "../skillUsage";
 import { go } from "../shared";
-
-/* Where a skill appears, matched against your own tech lists and bullet points. */
-const usedIn = (skill) => {
-  const word = new RegExp("(^|[^a-z])" + skill.replace(/s$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "s?($|[^a-z])", "i");
-  return [
-    ...projects.filter((p) => word.test([...p.tech, ...p.points, p.subtitle].join(" "))).map((p) => ({ name: p.title, to: "projects/" + p.title })),
-    ...experience.filter((e) => word.test([...e.tech, ...e.points].join(" "))).map((e) => ({ name: e.company, to: "experience" })),
-  ];
-};
 
 export default function SkillsPage() {
   const [picked, setPicked] = useState("");

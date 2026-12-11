@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import { GitHubCalendar } from "react-github-calendar";
 import UpdateCard from "../parts/UpdateCard";
+import AskBar from "../parts/AskBar";
 import { HANDLE, GITHUB, feedPosts, projects, results } from "../data";
 import { Ext, go } from "../shared";
 
@@ -14,6 +15,8 @@ export default function ProfilePage({ theme, ...actions }) {
   const posts = [...feedPosts].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
   return (
     <>
+      <AskBar ask={actions.ask} />
+
       <h2 className="title">Highlights</h2>
       <div className="highlights">
         {projects.map((p) => (
@@ -32,7 +35,7 @@ export default function ProfilePage({ theme, ...actions }) {
       <div className="card activity">
         <Guard>
           <GitHubCalendar username={HANDLE} colorScheme={theme} blockSize={11} blockMargin={3} fontSize={12}
-            theme={{ light: ["#e5ece9", "#a7e9cd", "#4fd6a0", "#0eb17a", "#076b4b"], dark: ["#14261f", "#053629", "#076b4b", "#0eb17a", "#00ffa2"] }} />
+            theme={{ light: ["#ebebeb", "#c4c4c4", "#8c8c8c", "#4a4a4a", "#000000"], dark: ["#1a1a1a", "#3a3a3a", "#6b6b6b", "#a8a8a8", "#ffffff"] }} />
         </Guard>
       </div>
     </>

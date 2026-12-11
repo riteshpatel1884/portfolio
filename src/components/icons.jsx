@@ -128,3 +128,10 @@ export const FolderIcon = (p) => (<Icon {...p}><path d="M3 6a2 2 0 0 1 2-2h4l2 3
 export const BriefcaseIcon = (p) => (<Icon {...p}><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></Icon>);
 export const CapIcon = (p) => (<Icon {...p}><path d="m2 9 10-5 10 5-10 5zM6 11.500V16c3 2.500 9 2.500 12 0v-4.500M22 9v6" /></Icon>);
 export const PlayIcon = (p) => (<Icon {...p}><path d="m8 5 11 7-11 7z" /></Icon>);
+export const PlusIcon = (p) => (<Icon {...p}><path d="M12 5v14M5 12h14" /></Icon>);
+export const TrashIcon = (p) => (<Icon {...p}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></Icon>);
+export const DownloadIcon = (p) => (<Icon {...p}><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></Icon>);
+export const CopyIcon = (p) => (<Icon {...p}><rect x="9" y="9" width="11" height="11" rx="3" /><path d="M5 15V6a2 2 0 0 1 2-2h8" /></Icon>);
+export const CheckIcon = (p) => (<Icon {...p}><path d="m5 12.5 4.5 4.5L19 7.500" /></Icon>);
+export const ListIcon = (p) => (<Icon {...p}><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></Icon>);
+export const SparkIcon = (p) => (<Icon {...p}><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.500 2.500M15.500 15.500 18 18M18 6l-2.500 2.500M8.500 15.500 6 18" /></Icon>);

@@ -190,3 +190,6 @@ export const flows = {
   DataPilot: ["Question in plain English", "Clear, ambiguous or invalid?", "Schema-aware retrieval", "SELECT-only SQL runs"],
   Agenza: ["Planner splits the question", "Researcher reads the web", "Writer drafts the report", "Critic checks citations"],
 };
+
+/* Your original resume PDF lives at public/Ritesh_Patel_Resume.pdf. Replace that file to update it. */
+export const RESUME_URL = "/Ritesh_Patel_Resume.pdf";
