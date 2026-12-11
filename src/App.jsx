@@ -1,10 +1,10 @@
 import React from "react";
-import RiteshPatel from "./components/RiteshPatel/RiteshPatel";
+import Portfolio from "./components/Portfolio";
 import { Analytics } from "@vercel/analytics/react";
 function App() {
   return (
     <>
-      <RiteshPatel />
+      <Portfolio />
       <Analytics />
     </>
   );
