@@ -18,7 +18,7 @@ export default function Header({ page, theme, toggleTheme }) {
     <>
       <div className="nav-wrap">
         <header className="nav">
-          <a href="#profile" className="brand" aria-label="Go to profile"><Avatar size={36} /><b>{NAME}</b></a>
+          <a href={"#" + SECTIONS[0].id} className="brand" aria-label="Go home"><Avatar size={36} /><b>{NAME}</b></a>
           <span className="nav-title">{title}</span>
 
           <nav className="tabs" aria-label="Sections">

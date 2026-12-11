@@ -11,7 +11,7 @@ export default function IdentityCard({ share }) {
         <Avatar size={104} />
         <span className="status">Open to AI engineering roles</span>
         <h1>{NAME} <I.VerifiedBadge size={20} /></h1>
-        <p className="muted">@{HANDLE} · Ghaziabad, India</p>
+        <p className="muted">Ghaziabad, India</p>
         <p>AI engineer building retrieval systems and agents, and the evaluation that shows whether they hold up outside a demo.</p>
         <div className="numbers">
           <a href="#projects"><b>{projects.length}</b>Projects</a>

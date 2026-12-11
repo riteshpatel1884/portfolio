@@ -18,7 +18,7 @@ const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(v
 
 const readRoute = () => {
   const [page, arg = ""] = window.location.hash.replace("#", "").split("/");
-  return { page: SECTIONS.some((s) => s.id === page) ? page : "profile", arg };
+  return { page: SECTIONS.some((s) => s.id === page) ? page : SECTIONS[0].id, arg };
 };
 
 export default function Portfolio() {
