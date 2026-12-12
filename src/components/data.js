@@ -181,7 +181,7 @@ export const GITHUB = "https://github.com/riteshpatel1884";
 export const LINKEDIN = "https://linkedin.com/in/riteshpatel1884";
 export const SITE = "https://buncho.live";
 /* Copied from your X profile on 11 Dec 2026. Update when they change. */
-export const FOLLOWERS = "4,932";
+export const FOLLOWERS = "4,975";
 export const FOLLOWING = "342";
 
 /* How each system works. These are the steps a reel plays through. */
